@@ -1,0 +1,20 @@
+import pandas as pd
+
+a = pd.read_csv("data/day18_binning.csv")
+b = a["age"]
+
+a["w"] = pd.cut(b, bins=5, include_lowest=True)
+a["f"] = pd.qcut(b, q=5, duplicates="drop")
+c = [-float("inf"), 12, 19, 35, 60, float("inf")]
+d = ["child", "teen", "young_adult", "adult", "senior"]
+a["d"] = pd.cut(b, bins=c, labels=d)
+e = pd.get_dummies(a["w"])
+f = pd.get_dummies(a["f"])
+g = pd.get_dummies(a["d"])
+
+print(a["w"].value_counts())
+print(a["f"].value_counts())
+print(a["d"].value_counts())
+print(e.sum())
+print(f.sum())
+print(g.sum())
